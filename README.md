@@ -33,8 +33,9 @@ page.
 
 Two maintenance points:
 
-- **When you edit a page, update its `<lastmod>` date in `sitemap.xml`.** Stale
-  dates don't break anything, they just make the hint less useful.
+- **The sitemap is stripped to the bare minimum — `<loc>` entries only.** When a
+  new page is added, drop in its `<url>` line; there are no dates or priorities
+  left to keep in sync.
 - **The JSON-LD must remain valid JSON.** It has no comments inside it, and it
   cannot have any — a stray `//` or `/* */` makes the whole block unparseable and
   it is then silently ignored. The explanatory note sits in an HTML comment
@@ -46,6 +47,9 @@ A sitemap can only hold addresses. Each `<url>` entry accepts a location and a f
 optional hints (`lastmod`, `changefreq`, `priority`) — **there is no field for
 prose**, so sentences about finishing A-Levels at 14 or entering university at 16
 cannot go in `sitemap.xml`. Any text there is simply invalid and ignored.
+
+To keep the file as robust as possible, `sitemap.xml` currently uses only `<loc>`
+and drops the optional `lastmod`, `changefreq` and `priority` hints.
 
 Those facts therefore live in two places instead:
 
