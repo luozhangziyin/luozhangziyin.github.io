@@ -17,9 +17,11 @@
   --accent-soft:  #eaf1f5;
   --mark:         #8a6a24;
 
-  --bg-dot:       rgba(26, 28, 30, 0.30);
-  --bg-glow-1:    rgba(31, 86, 115, 0.55);
-  --bg-glow-2:    rgba(138, 106, 36, 0.45);
+  --bg-dot:       rgba(26, 28, 30, 0.25);
+  --aurora-1:     rgba(158, 201, 226, 0.55);
+  --aurora-2:     rgba(235, 210, 158, 0.50);
+  --aurora-3:     rgba(255, 255, 255, 0.40);
+  --cursor-glow:  rgba(180, 215, 240, 0.45);
 
   --radius:       6px;
 
@@ -45,8 +47,10 @@
     --mark:        #d4b46a;
 
     --bg-dot:      rgba(233, 231, 226, 0.16);
-    --bg-glow-1:   rgba(127, 179, 208, 0.26);
-    --bg-glow-2:   rgba(212, 180, 106, 0.20);
+    --aurora-1:    rgba(90, 150, 190, 0.30);
+    --aurora-2:    rgba(180, 150, 95, 0.26);
+    --aurora-3:    rgba(110, 120, 130, 0.18);
+    --cursor-glow: rgba(150, 200, 235, 0.16);
   }
 }
 
@@ -60,7 +64,9 @@ html {
 body {
   margin: 0;
   padding: 2.6rem 1.25rem 4rem;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--bg-dot) 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
   color: var(--ink);
   font-family: var(--serif);
   font-size: 17px;
@@ -68,17 +74,39 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Decorative fixed backdrop: soft colour washes plus a fine dot texture. */
+/* Drifting pastel aurora (fixed, animated) plus a cursor-following light. */
 body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 28% 32%, var(--aurora-1), transparent 55%),
+    radial-gradient(circle at 74% 68%, var(--aurora-2), transparent 55%),
+    radial-gradient(circle at 52% 42%, var(--aurora-3), transparent 60%);
+  animation: aurora-drift 38s ease-in-out infinite alternate;
+}
+
+body::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image:
-    linear-gradient(135deg, var(--bg-glow-1), transparent 50%, var(--bg-glow-2)),
-    radial-gradient(var(--bg-dot) 1.5px, transparent 1.5px);
-  background-size: auto, 20px 20px;
+  background: radial-gradient(circle 240px at var(--mx, 50%) var(--my, 30%), var(--cursor-glow), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+@media (hover: hover) {
+  body:hover::after { opacity: 1; }
+}
+
+@keyframes aurora-drift {
+  0%   { transform: translate3d(-3%, -2%, 0) scale(1); }
+  50%  { transform: translate3d(3%, 2%, 0) scale(1.07); }
+  100% { transform: translate3d(-2%, 3%, 0) scale(1.03); }
 }
 
 .page { max-width: 56rem; margin: 0 auto; position: relative; z-index: 1; }
@@ -493,6 +521,7 @@ footer a:hover { color: var(--accent); text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { animation: none !important; transition: none !important; }
+  body::after { display: none; }
 }
 
 /* ---------- recent activities deck ---------- */
