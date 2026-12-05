@@ -59,7 +59,21 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-.page { max-width: 56rem; margin: 0 auto; }
+/* Decorative fixed backdrop: soft glows plus a faint dot texture. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 12% 6%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 46%),
+    radial-gradient(circle at 90% 94%, color-mix(in srgb, var(--mark) 6%, transparent), transparent 44%),
+    radial-gradient(color-mix(in srgb, var(--ink) 5%, transparent) 1px, transparent 1px);
+  background-size: auto, auto, 24px 24px;
+}
+
+.page { max-width: 56rem; margin: 0 auto; position: relative; z-index: 1; }
 
 a {
   color: var(--accent);
@@ -458,6 +472,7 @@ footer a:hover { color: var(--accent); text-decoration: underline; }
 @media print {
   body { padding: 0; background: #fff; font-size: 10.5pt; }
   .nav, .skip-link, .lang-toggle { display: none; }
+  body::before { display: none; }
   .masthead { border-bottom-color: #000; padding-bottom: 0.6rem; margin-bottom: 1.2rem; }
   .site-title { font-size: 1.1rem; margin-bottom: 0; }
   section { margin-bottom: 1.3rem; break-inside: avoid; }
