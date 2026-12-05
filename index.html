@@ -125,6 +125,33 @@
     </section>
     <!-- ===== END OF SECTION ===== -->
 
+    <!-- ===== START OF SECTION: RECENT ACTIVITIES ===== -->
+    <section id="activities">
+      <h2><span class="t-en">Recent Activities</span><span class="t-zh">近期动态</span></h2>
+      <!-- To add an activity: copy one whole <article class="activity-card"> block and
+           place it ABOVE the card below it (the first card is the newest and sits on
+           top of the deck). Put a photo in images/ and point the <img> src at it. -->
+      <div class="activities-deck" tabindex="0">
+        <article class="activity-card">
+          <img class="activity-photo" src="images/winter-mini-marathon.jpg" alt="Ziyin Luo at the Tsinghua Winter Mini Marathon" loading="lazy">
+          <div class="activity-body">
+            <p class="activity-date"><span class="t-en">29 November 2026</span><span class="t-zh">2026 年 11 月 29 日</span></p>
+            <h3><span class="t-en">Tsinghua Winter Mini Marathon</span><span class="t-zh">清华冬季迷你马拉松</span></h3>
+            <p>
+              <span class="t-en">Finished <strong>195th</strong> of 4,000+ runners over ~5 km, in a chip time of <strong>20:08</strong>.</span>
+              <span class="t-zh">在 4000 多名参赛者中，以 <strong>20:08</strong> 的净成绩完成约 5 公里，位列<strong>第 195 名</strong>。</span>
+            </p>
+          </div>
+        </article>
+      </div>
+      <div class="activities-nav">
+        <button type="button" class="activity-arrow" data-dir="prev" aria-label="Previous activity">&#8592;</button>
+        <span class="activities-count" aria-live="polite">1 / 1</span>
+        <button type="button" class="activity-arrow" data-dir="next" aria-label="Next activity">&#8594;</button>
+      </div>
+    </section>
+    <!-- ===== END OF SECTION ===== -->
+
     <!-- ===== START OF SECTION: CURRENT ===== -->
     <section id="current">
       <h2><span class="t-en">Current Work</span><span class="t-zh">当前工作</span></h2>
@@ -239,10 +266,38 @@
 
   <footer>
     <span>Ziyin Luo <span class="zh">罗子寅</span> · <span class="t-en">Tsinghua University</span><span class="t-zh">清华大学</span></span>
-    <span><span class="t-en">Last updated November 2026</span><span class="t-zh">最近更新：2026 年 11 月</span></span>
+    <span><span class="t-en">Last updated December 2026</span><span class="t-zh">最近更新：2026 年 12 月</span></span>
   </footer>
 
 </div>
+
+<script>
+  (function () {
+    var deck = document.querySelector('.activities-deck');
+    if (!deck) return;
+    var cards = Array.prototype.slice.call(deck.querySelectorAll('.activity-card'));
+    var prev = document.querySelector('.activity-arrow[data-dir="prev"]');
+    var next = document.querySelector('.activity-arrow[data-dir="next"]');
+    var count = document.querySelector('.activities-count');
+    var current = 0;
+    var total = cards.length;
+    function render() {
+      cards.forEach(function (card, i) {
+        card.classList.toggle('is-current', i === current);
+      });
+      if (prev) prev.disabled = current <= 0;
+      if (next) next.disabled = current >= total - 1;
+      if (count) count.textContent = (current + 1) + ' / ' + total;
+    }
+    if (prev) prev.addEventListener('click', function () {
+      if (current > 0) { current -= 1; render(); }
+    });
+    if (next) next.addEventListener('click', function () {
+      if (current < total - 1) { current += 1; render(); }
+    });
+    render();
+  })();
+</script>
 
 </body>
 </html>
