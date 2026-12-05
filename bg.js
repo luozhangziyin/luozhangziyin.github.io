@@ -1,10 +1,11 @@
-/* Interactive background: repelling dot field + cursor light.
-   The drifting aurora is pure CSS (styles.css). This script renders the dot
-   texture onto a canvas so each dot can be gently nudged away from the cursor,
-   and it feeds the cursor position into the --mx/--my variables used by the
-   body::after glow. Reduced-motion and touch devices get static dots only. */
+/* Background effects: repelling dot field, cursor light, and the effects toggle.
+   The drifting aurora + cursor glow are CSS (styles.css, keyed off
+   html[data-effects]); this script renders the dot canvas and manages the on/off
+   toggle, persisted in localStorage. Reduced-motion and touch devices get static
+   dots only. */
 (function () {
   var root = document.documentElement;
+  var KEY = 'zyl-site-effects';
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var hasHover = !!(window.matchMedia && window.matchMedia('(hover: hover)').matches);
   var interactive = hasHover && !reduce;
@@ -21,16 +22,18 @@
   var ctx = canvas.getContext('2d');
 
   var DPR = Math.min(window.devicePixelRatio || 1, 2);
-  var SPACING = 22;   // distance between dots (px)
-  var RADIUS = 1.5;   // dot radius (px)
-  var REPEL_R = 70;   // dots within this radius of the cursor get pushed
-  var PUSH = 14;      // max displacement (px) at the cursor centre
-  var EASE = 0.16;    // how quickly dots glide toward their target
+  var SPACING = 22;
+  var RADIUS = 1.5;
+  var REPEL_R = 70;
+  var PUSH = 14;
+  var EASE = 0.16;
 
   var dots = [];
   var W = 0, H = 0;
   var mouse = { x: -1e4, y: -1e4 };
   var color = 'rgba(26, 28, 30, 0.25)';
+  var running = false;
+  var currentOn = true;
 
   function readColor() {
     var v = getComputedStyle(root).getPropertyValue('--bg-dot');
@@ -73,6 +76,7 @@
   }
 
   function step() {
+    if (!running) return;
     var R2 = REPEL_R * REPEL_R;
     for (var i = 0; i < dots.length; i++) {
       var d = dots[i];
@@ -100,25 +104,53 @@
     root.style.setProperty('--my', e.clientY + 'px');
   }
 
+  function isOn() {
+    try { return window.localStorage.getItem(KEY) !== 'off'; } catch (e) { return true; }
+  }
+
+  function applyEffects(on) {
+    currentOn = on;
+    root.setAttribute('data-effects', on ? 'on' : 'off');
+    var btn = document.getElementById('effects-toggle');
+    if (btn) btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    canvas.style.display = on ? '' : 'none';
+    if (on) {
+      if (interactive) {
+        if (!running) { running = true; requestAnimationFrame(step); }
+      } else {
+        draw();
+      }
+    } else {
+      running = false;
+    }
+  }
+
   readColor();
   sizeCanvas();
+  applyEffects(isOn());
 
   if (interactive) {
     window.addEventListener('mousemove', onMove, { passive: true });
-    requestAnimationFrame(step);
-  } else {
-    draw();
   }
 
   window.addEventListener('resize', function () {
     sizeCanvas();
-    if (!interactive) draw();
+    if (!interactive && currentOn) draw();
   }, { passive: true });
 
   if (window.matchMedia) {
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
       readColor();
-      if (!interactive) draw();
+      if (!interactive && currentOn) draw();
+    });
+  }
+
+  var btn = document.getElementById('effects-toggle');
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var next = !isOn();
+      try { window.localStorage.setItem(KEY, next ? 'on' : 'off'); } catch (e) {}
+      applyEffects(next);
     });
   }
 })();
