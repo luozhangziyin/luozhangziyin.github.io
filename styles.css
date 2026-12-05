@@ -17,9 +17,9 @@
   --accent-soft:  #eaf1f5;
   --mark:         #8a6a24;
 
-  --bg-dot:       rgba(26, 28, 30, 0.20);
-  --bg-glow-1:    rgba(31, 86, 115, 0.30);
-  --bg-glow-2:    rgba(138, 106, 36, 0.24);
+  --bg-dot:       rgba(26, 28, 30, 0.30);
+  --bg-glow-1:    rgba(31, 86, 115, 0.55);
+  --bg-glow-2:    rgba(138, 106, 36, 0.45);
 
   --radius:       6px;
 
@@ -76,10 +76,9 @@ body::before {
   z-index: 0;
   pointer-events: none;
   background-image:
-    radial-gradient(circle at 14% 6%, var(--bg-glow-1), transparent 46%),
-    radial-gradient(circle at 90% 96%, var(--bg-glow-2), transparent 46%),
+    linear-gradient(135deg, var(--bg-glow-1), transparent 50%, var(--bg-glow-2)),
     radial-gradient(var(--bg-dot) 1.5px, transparent 1.5px);
-  background-size: auto, auto, 20px 20px;
+  background-size: auto, 20px 20px;
 }
 
 .page { max-width: 56rem; margin: 0 auto; position: relative; z-index: 1; }
