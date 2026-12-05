@@ -65,8 +65,6 @@ body {
   margin: 0;
   padding: 2.6rem 1.25rem 4rem;
   background-color: var(--bg);
-  background-image: radial-gradient(var(--bg-dot) 1.5px, transparent 1.5px);
-  background-size: 20px 20px;
   color: var(--ink);
   font-family: var(--serif);
   font-size: 17px;
@@ -94,7 +92,7 @@ body::after {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: radial-gradient(circle 240px at var(--mx, 50%) var(--my, 30%), var(--cursor-glow), transparent 70%);
+  background: radial-gradient(circle 140px at var(--mx, 50%) var(--my, 30%), var(--cursor-glow), transparent 70%);
   opacity: 0;
   transition: opacity 0.5s ease;
 }
