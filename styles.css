@@ -205,11 +205,16 @@ html[data-lang="zh"] .t-zh { display: inline; }
   border-bottom-color: var(--accent);
 }
 
-/* Language toggle button, top-right of the masthead */
-.lang-toggle {
+/* Header controls (language + effects toggles), top-right of the masthead */
+.header-controls {
   position: absolute;
   top: 0;
   right: 0;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.lang-toggle {
   font-family: var(--sans);
   font-size: 0.78rem;
   font-weight: 600;
@@ -221,6 +226,15 @@ html[data-lang="zh"] .t-zh { display: inline; }
   cursor: pointer;
 }
 .lang-toggle:hover { border-color: var(--accent); }
+
+/* On/off wording inside the effects toggle */
+.fx-off { display: none; }
+html[data-effects="off"] .fx-on { display: none; }
+html[data-effects="off"] .fx-off { display: inline; }
+
+/* Hide the decorative layers when effects are switched off */
+html[data-effects="off"] body::before,
+html[data-effects="off"] body::after { display: none; }
 
 /* ---------- page heading ---------- */
 
@@ -505,7 +519,7 @@ footer a:hover { color: var(--accent); text-decoration: underline; }
 
 @media print {
   body { padding: 0; background: #fff; font-size: 10.5pt; }
-  .nav, .skip-link, .lang-toggle { display: none; }
+  .nav, .skip-link, .header-controls { display: none; }
   body::before { display: none; }
   .masthead { border-bottom-color: #000; padding-bottom: 0.6rem; margin-bottom: 1.2rem; }
   .site-title { font-size: 1.1rem; margin-bottom: 0; }
