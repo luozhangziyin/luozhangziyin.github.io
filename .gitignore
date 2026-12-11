@@ -1,0 +1,22 @@
+# Rendered previews and other throwaway output
+_render/
+_*.png
+
+# Scratch files and working folders -- never publish.
+# Every temporary script and dump I create starts with an underscore, so the two
+# wildcards below catch future ones automatically instead of needing a new line
+# each time.
+_*.py
+_*.txt
+cv_extracted.txt
+~$*
+_merged/
+
+# Private source material and downloaded copies -- never publish
+_source/
+SmartCanteen/
+luozhangziyin.github.io-main/
+2026-11-20 Hackathon/
+Neurosync v*/
+Recent Activities/
+github snap streak/
