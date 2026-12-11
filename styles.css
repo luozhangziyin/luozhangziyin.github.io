@@ -534,6 +534,11 @@ footer a:hover { color: var(--accent); text-decoration: underline; }
 }
 .btn:hover { border-color: var(--accent); color: var(--accent); }
 
+.hope {
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
 /* ---------- narrow screens ---------- */
 
 @media (max-width: 34rem) {
